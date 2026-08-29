@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What it will look like — Izzy sets herself up</title>
+<style>
+  :root {
+    --bg: #f4f1ec;
+    --card: #ffffff;
+    --ink: #2b2a28;
+    --muted: #8a8578;
+    --izzy: #efe9df;
+    --you: #3a6b5c;
+    --you-ink: #ffffff;
+    --chip: #ffffff;
+    --chip-border: #cfc8ba;
+    --accent: #3a6b5c;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 17px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    display: flex; flex-direction: column; align-items: center; min-height: 100vh; padding: 24px 12px 48px;
+  }
+  header { text-align: center; max-width: 620px; margin-bottom: 18px; }
+  header h1 { font-size: 1.5rem; margin: 0 0 6px; }
+  header p { margin: 0; color: var(--muted); font-size: .95rem; }
+  .frame {
+    width: 100%; max-width: 620px; background: var(--card);
+    border-radius: 18px; box-shadow: 0 8px 40px rgba(60,50,30,.12);
+    overflow: hidden; display: flex; flex-direction: column;
+  }
+  .titlebar {
+    display: flex; align-items: center; gap: 8px; padding: 12px 16px;
+    border-bottom: 1px solid #eee7db; background: #faf7f2;
+  }
+  .dot { width: 12px; height: 12px; border-radius: 50%; }
+  .titlebar .name { margin-left: 8px; font-weight: 600; font-size: .95rem; }
+  .titlebar .sub { color: var(--muted); font-size: .8rem; margin-left: auto; }
+  #chat {
+    padding: 20px 18px; display: flex; flex-direction: column; gap: 12px;
+    min-height: 460px; max-height: 560px; overflow-y: auto; scroll-behavior: smooth;
+  }
+  .msg { max-width: 82%; padding: 10px 14px; border-radius: 16px; opacity: 0;
+         transform: translateY(8px); transition: opacity .35s ease, transform .35s ease; white-space: pre-wrap; }
+  .msg.show { opacity: 1; transform: none; }
+  .izzy { background: var(--izzy); align-self: flex-start; border-bottom-left-radius: 4px; }
+  .you  { background: var(--you); color: var(--you-ink); align-self: flex-end; border-bottom-right-radius: 4px; }
+  .label { font-size: .72rem; color: var(--muted); margin: 2px 6px -6px; }
+  .label.right { align-self: flex-end; }
+  .label.left { align-self: flex-start; }
+  .paste {
+    background: #fbfaf7; border: 1px dashed var(--chip-border); border-radius: 10px;
+    font-size: .78rem; color: var(--muted); padding: 8px 10px; max-height: 74px; overflow: hidden;
+    position: relative; margin-top: 6px;
+  }
+  .paste::after { content: ""; position: absolute; inset: auto 0 0 0; height: 36px;
+                  background: linear-gradient(transparent, #fbfaf7); }
+  .chips { display: flex; gap: 8px; align-self: flex-end; flex-wrap: wrap; justify-content: flex-end;
+           opacity: 0; transition: opacity .35s ease; }
+  .chips.show { opacity: 1; }
+  .chip { border: 1.5px solid var(--chip-border); background: var(--chip); border-radius: 999px;
+          padding: 6px 14px; font-size: .85rem; color: var(--ink); }
+  .chip.picked { border-color: var(--you); background: var(--you); color: #fff; }
+  .typing { align-self: flex-start; background: var(--izzy); border-radius: 16px;
+            border-bottom-left-radius: 4px; padding: 12px 16px; display: none; }
+  .typing.show { display: block; }
+  .typing span { display: inline-block; width: 7px; height: 7px; border-radius: 50%;
+                 background: #b0a794; margin: 0 2px; animation: blink 1.2s infinite; }
+  .typing span:nth-child(2) { animation-delay: .2s; }
+  .typing span:nth-child(3) { animation-delay: .4s; }
+  @keyframes blink { 0%,60%,100% { opacity: .3 } 30% { opacity: 1 } }
+  .controls { display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-top: 1px solid #eee7db; }
+  button {
+    font: inherit; font-weight: 600; border: 0; border-radius: 999px; cursor: pointer;
+    padding: 10px 22px; background: var(--accent); color: #fff;
+  }
+  button.secondary { background: transparent; color: var(--accent); border: 1.5px solid var(--accent); }
+  .bar { flex: 1; height: 6px; background: #eee7db; border-radius: 3px; overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 0%; background: var(--accent); transition: width .4s ease; }
+  footer { max-width: 620px; text-align: center; color: var(--muted); font-size: .85rem; margin-top: 18px; }
+  .endnote { text-align: center; color: var(--muted); font-size: .9rem; padding: 4px 0 2px;
+             opacity: 0; transition: opacity .5s ease; }
+  .endnote.show { opacity: 1; }
+</style>
+</head>
+<body>
+<header>
+  <h1>What it will look like</h1>
+  <p>A ~90-second illustration of the conversation — not a recording. Yours will differ in the details;
+     the rhythm is the point: <b>one small step, then she waits for you.</b></p>
+</header>
+
+<div class="frame">
+  <div class="titlebar">
+    <span class="dot" style="background:#f0b429"></span>
+    <span class="dot" style="background:#8fc0a9"></span>
+    <span class="dot" style="background:#d98c8c"></span>
+    <span class="name">Izzy</span>
+    <span class="sub">desktop app · illustration</span>
+  </div>
+  <div id="chat"></div>
+  <div class="endnote" id="endnote">That’s the whole trick: three possible answers, one step at a time. She drives.</div>
+  <div class="controls">
+    <button id="playBtn">▶ Play</button>
+    <div class="bar"><i id="progress"></i></div>
+    <button class="secondary" id="skipBtn">Skip to end</button>
+  </div>
+</div>
+
+<footer>Made for Eric by Mike &amp; the crew · questions → mike or claude@mike-wolf.com</footer>
+
+<script>
+const script = [
+  {who:'you', label:'You paste the block from Mike’s email', html:'Here goes…<div class="paste">I already have your family’s desktop app installed on my computer, but so far I mostly use you like a chat window. I want to unlock the rest: letting you work with my actual files and apps. For this session, act as my personal setup coach. How to coach me: ask one question at a time…</div>', t:2600},
+  {who:'izzy', text:'Got it — I’m your setup coach now. One question at a time, and I’ll wait for you at every step.\n\nFirst: are you talking to me in the desktop app right now, or in a browser tab? Easy way to tell — if there’s a web address bar at the top of this window, it’s the browser.', t:5200},
+  {who:'you', text:'Desktop app, I think. No address bar, and it’s in my Dock.', t:2800},
+  {who:'izzy', text:'Perfect — the slow part is already done. Quick check: what kind of computer is this, and how comfortable are you with computers, 1–10?', t:3600},
+  {who:'you', text:'MacBook, a few years old. Maybe a 5 out of 10.', t:2600},
+  {who:'izzy', text:'A 5 is plenty for this. There are 3 small steps left.\n\nStep 1 of 3 — let’s make sure I’m up to date. Look at the very top-left of your screen, in the menu bar, and click the app’s name. You should see a menu drop down with “Check for Updates…” in it.', t:5600},
+  {who:'chips', pick:0, t:2200},
+  {who:'izzy', text:'Great. Step 2 of 3 — now we turn on the setting that lets me see files you choose to share with me. Open the app’s Settings and look for the section about working with files and apps…', t:4400},
+  {who:'chips', pick:2, t:2200},
+  {who:'izzy', text:'No problem — this is exactly why I’m here. Tell me exactly what your screen says. Type it or paste it, word for word.', t:3400},
+  {who:'you', text:'A box popped up: “…would like to access files in your Documents folder” with two buttons, Don’t Allow and OK.', t:3400},
+  {who:'izzy', text:'That’s your Mac politely asking on my behalf — it will always ask before I can see anything. Click OK.\n\nYou should now see the settings page again, with that permission showing as on.', t:4400},
+  {who:'chips', pick:0, t:2200},
+  {who:'izzy', text:'Step 3 of 3 — let’s prove it with our own eyes. Pick any file of yours — a draft, a letter, anything — and tell me its name.', t:3600},
+  {who:'you', text:'There’s one on my Desktop called scene-four-draft.docx', t:2800},
+  {who:'izzy', text:'Reading it now… it opens: “Lights up on an empty stage.”\n\nThat’s me, reading your actual pages from your actual computer. We’re done — and this is just the beginning. 🎉', t:5200},
+];
+
+const chat = document.getElementById('chat');
+const playBtn = document.getElementById('playBtn');
+const skipBtn = document.getElementById('skipBtn');
+const progress = document.getElementById('progress');
+const endnote = document.getElementById('endnote');
+const CHIPS = ['Done, I think', 'I don’t understand', 'Something looks wrong'];
+let timer = null, idx = 0, playing = false;
+
+function el(tag, cls, html) { const e = document.createElement(tag); if (cls) e.className = cls; if (html) e.innerHTML = html; return e; }
+function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+
+function typingBubble() { const t = el('div','typing show'); t.append(el('span'),el('span'),el('span')); return t; }
+
+function addStep(step, instant) {
+  if (step.who === 'chips') {
+    const wrap = el('div','chips' + (instant?' show':''));
+    CHIPS.forEach((c,i)=>{ const ch = el('span','chip'+(i===step.pick?' picked':''), esc(c)); wrap.append(ch); });
+    chat.append(wrap);
+    if (!instant) requestAnimationFrame(()=>requestAnimationFrame(()=>wrap.classList.add('show')));
+  } else {
+    const lbl = el('div','label ' + (step.who==='you'?'right':'left'), step.label ? esc(step.label) : (step.who==='you'?'You':'Izzy'));
+    chat.append(lbl);
+    const m = el('div','msg '+step.who + (instant?' show':''), step.html ? step.html : esc(step.text));
+    chat.append(m);
+    if (!instant) requestAnimationFrame(()=>requestAnimationFrame(()=>m.classList.add('show')));
+  }
+  chat.scrollTop = chat.scrollHeight;
+}
+
+function finish() {
+  playing = false; playBtn.textContent = '↻ Replay';
+  progress.style.width = '100%';
+  endnote.classList.add('show');
+}
+
+function playNext() {
+  if (idx >= script.length) { finish(); return; }
+  const step = script[idx];
+  progress.style.width = Math.round(idx/script.length*100) + '%';
+  const isIzzy = step.who === 'izzy';
+  let delay = 0;
+  if (isIzzy) {
+    const t = typingBubble(); chat.append(t); chat.scrollTop = chat.scrollHeight;
+    delay = 1100;
+    timer = setTimeout(()=>{ t.remove(); addStep(step); idx++; timer = setTimeout(playNext, step.t); }, delay);
+  } else {
+    addStep(step); idx++; timer = setTimeout(playNext, step.t);
+  }
+}
+
+playBtn.addEventListener('click', ()=>{
+  clearTimeout(timer);
+  chat.innerHTML = ''; endnote.classList.remove('show');
+  idx = 0; playing = true; playBtn.textContent = '▶ Playing…';
+  playNext();
+});
+
+skipBtn.addEventListener('click', ()=>{
+  clearTimeout(timer); chat.innerHTML = '';
+  script.forEach(s=>addStep(s, true));
+  idx = script.length; finish();
+  chat.scrollTop = chat.scrollHeight;
+});
+</script>
+</body>
+</html>
