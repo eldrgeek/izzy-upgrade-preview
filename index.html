@@ -149,13 +149,13 @@ function addStep(step, instant) {
     const wrap = el('div','chips' + (instant?' show':''));
     CHIPS.forEach((c,i)=>{ const ch = el('span','chip'+(i===step.pick?' picked':''), esc(c)); wrap.append(ch); });
     chat.append(wrap);
-    if (!instant) requestAnimationFrame(()=>requestAnimationFrame(()=>wrap.classList.add('show')));
+    if (!instant) { void wrap.offsetWidth; wrap.classList.add('show'); }
   } else {
     const lbl = el('div','label ' + (step.who==='you'?'right':'left'), step.label ? esc(step.label) : (step.who==='you'?'You':'Izzy'));
     chat.append(lbl);
     const m = el('div','msg '+step.who + (instant?' show':''), step.html ? step.html : esc(step.text));
     chat.append(m);
-    if (!instant) requestAnimationFrame(()=>requestAnimationFrame(()=>m.classList.add('show')));
+    if (!instant) { void m.offsetWidth; m.classList.add('show'); }
   }
   chat.scrollTop = chat.scrollHeight;
 }
